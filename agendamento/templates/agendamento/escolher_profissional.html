@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profissional</title>
+  <link rel="stylesheet" href="{% static 'agendamento/style.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <a href="#" class="voltar">&#8592;</a>
+    <h1>PROFISSIONAL</h1>
+  </header>
+
+  <main>
+    <h2>Escolher profissional</h2>
+    <div class="etapas"><span></span><span></span><span class="ativa"></span></div>
+
+    {% for p in profissionais %}
+      {% include 'agendamento/_cartao_profissional.html' %}
+    {% empty %}
+      <p class="vazio">Nenhum profissional cadastrado.</p>
+    {% endfor %}
+  </main>
+
+  <nav class="menu">
+    <a href="{% url 'escolher_profissional' %}" class="ativo"><span class="icone">&#8962;</span>Início</a>
+    <a href="#"><span class="icone">&#9719;</span>Consultas</a>
+    <a href="#"><span class="icone">&#9786;</span>Perfil</a>
+  </nav>
+</body>
+</html>

@@ -9,4 +9,6 @@ class HospitalAdmin(admin.ModelAdmin):
 
 @admin.register(Profissional)
 class ProfissionalAdmin(admin.ModelAdmin):
-    list_display = ('nome', 'especialidade', 'crm', 'hospital', 'distancia_km')
+    list_display = ('nome', 'especialidade', 'crm', 'distancia_km', 'hospital')
+    list_filter = ('hospital', 'especialidade')
+    search_fields = ('nome', 'crm')

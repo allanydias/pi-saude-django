@@ -1,0 +1,19 @@
+<article class="card">
+  <div class="info">
+    {% if p.foto %}
+      <img src="{{ p.foto.url }}" alt="{{ p.nome }}">
+    {% else %}
+      <div class="sem-foto"></div>
+    {% endif %}
+    <div class="dados">
+      <div class="linha">
+        <strong>{{ p.nome }}</strong>
+        <span class="dist">{{ p.distancia_km }}km</span>
+      </div>
+      <strong>{{ p.especialidade }}</strong>
+      <strong>CRM: {{ p.crm }}</strong>
+    </div>
+  </div>
+  <p class="hospital"><strong>{{ p.hospital.nome }}</strong><br>{{ p.hospital.endereco }}</p>
+  <a href="#" class="btn">AGENDAR CONSULTA</a>
+</article>
